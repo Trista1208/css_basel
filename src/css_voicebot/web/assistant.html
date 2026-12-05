@@ -689,7 +689,7 @@ function setSound(on) {
   if (vr) { vr.setAttribute("aria-pressed", String(autoRead)); vr.textContent = autoRead ? "🔊 " + T.readOn : "🔇 " + T.readOff; }
   if (!autoRead) { stopSpeak(); if (typeof mood === "function") mood("idle"); }
 }
-let ttsAudio = null, speakGen = 0, readAlong = null;
+let ttsAudio = null, speakGen = 0, readAlong = null, voiceLoading = false;
 // Safari (Mac and iPhone) only lets a page play sound from an element that already played during a tap. In dial
 // mode the answer arrives seconds after the tap (record, transcribe, answer, voice), so a fresh new Audio() was
 // blocked and nothing played. One player is unlocked on the first tap and reused for every answer (Jiaqi,
@@ -827,7 +827,7 @@ function readSurface(btn) {
   return document.querySelector("#log .bot:last-of-type");
 }
 function stopSpeak() {
-  speakGen++;
+  speakGen++; voiceLoading = false;
   if (window.speechSynthesis) speechSynthesis.cancel();
   if (ttsAudio) { ttsAudio.pause(); ttsAudio = null; }
   clearReadAlong();
@@ -873,6 +873,7 @@ async function speak(text, answerLang, cacheKey, btn) {
   armReadAlong(readSurface(btn));
   followVoice(gen, plainText.length / 13);
   const useLang = String(answerLang || lang || "de").slice(0, 2);
+  voiceLoading = true;
   try {
     let clip = cacheKey && ttsCache.get(cacheKey);
     if (!clip) {
@@ -902,6 +903,8 @@ async function speak(text, answerLang, cacheKey, btn) {
     await audio.play();
   } catch (e) {
     if (gen === speakGen) browserSpeak(plainText);
+  } finally {
+    if (gen === speakGen) voiceLoading = false;
   }
 }
 // Device voices by name: female for Claris, male for Claus (falls back to any voice of the language).
@@ -1544,7 +1547,9 @@ $("vread").addEventListener("click", () => setSound(!autoRead));
 // Voice turn: record -> transcribe -> ask (sent directly; the transcript is shown as a caption and in the chat).
 let vrec = null, vchunks = [], meter = 0, vSkip = false, vStopWatch = null, handsFree = false;
 // Hands-free: after an answer (and after it has been read aloud) the mic listens again by itself.
-function speakingNow() { return !!(ttsAudio && !ttsAudio.paused) || !!(window.speechSynthesis && speechSynthesis.speaking); }
+// While the ElevenLabs voice is still downloading (2–5 s for a long answer) the page counts as speaking: before,
+// hands-free dial mode reopened the mic 0.6 s after the text, which cancelled the voice still loading (Jiaqi's bug).
+function speakingNow() { return voiceLoading || !!(ttsAudio && !ttsAudio.paused) || !!(window.speechSynthesis && speechSynthesis.speaking); }
 function rearm() {
   if (!handsFree || !document.body.classList.contains("voice") || (vrec && vrec.state === "recording")) return;
   if (speakingNow() || busy) { setTimeout(rearm, 400); return; }
