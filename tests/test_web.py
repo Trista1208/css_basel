@@ -332,3 +332,16 @@ def test_summary_report_has_questions_and_numbers():
     assert [q["label"] for q in r["questions"]] == ["Explained", "Worked out"]
     assert "[Q1]" not in r["questions"][0]["a"] and "**" not in r["questions"][0]["a"]
     assert r["calcs"][0]["patient"] == "370.00" and r["calcs"][0]["insurer"] == "630.00"
+
+
+def test_german_voice_gets_numbers_as_words():
+    # Jiaqi, 2026-12-05: the Swiss German voice read "37" as "73".
+    from css_voicebot.tts import german_number, plain
+    assert [german_number(n) for n in (21, 37, 99, 370, 630, 1000, 2500)] == [
+        "einundzwanzig", "siebenunddreissig", "neunundneunzig", "dreihundertsiebzig", "sechshundertdreissig",
+        "eintausend", "zweitausendfünfhundert"]
+    assert plain("Sie zahlen CHF 370.00, die Krankenkasse CHF 1'000.00 pro Jahr.", "de") == \
+        "Sie zahlen dreihundertsiebzig Franken, die Krankenkasse eintausend Franken pro Jahr."
+    assert plain("Total CHF 370.50.", "de") == "Total dreihundertsiebzig Franken fünfzig."
+    assert plain("Selbstbehalt 10 %, Notfall 144.", "de") == "Selbstbehalt zehn Prozent, Notfall eins vier vier."
+    assert plain("Vous payez CHF 370.00.", "fr") == "Vous payez 370 francs."

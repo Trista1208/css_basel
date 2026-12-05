@@ -5,8 +5,8 @@ from css_voicebot.config import voice_id
 def test_spoken_text_has_no_citations_markdown_or_links():
     text = ("**Zuerst** zahlen Sie die Franchise von CHF 300.00 [Q1]. Vom Rest von CHF 1'700.00 zahlen Sie 10 % "
             "(Q1, Q3).\n- Mehr auf https://www.priminfo.admin.ch")
-    assert tts.plain(text, "de") == ("Zuerst zahlen Sie die Franchise von 300 Franken. Vom Rest von 1700 Franken "
-                                     "zahlen Sie 10 %. Mehr auf")
+    assert tts.plain(text, "de") == ("Zuerst zahlen Sie die Franchise von dreihundert Franken. Vom Rest von "
+                                     "eintausendsiebenhundert Franken zahlen Sie zehn Prozent. Mehr auf")
 
 
 def test_amounts_are_read_in_the_answer_language():

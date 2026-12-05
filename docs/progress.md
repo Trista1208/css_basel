@@ -606,3 +606,7 @@ when CUDA DLLs are missing.
 
 ### 2026-12-05 · Jiaqi + Claude · Dial mode: voice did not play (Safari)
 - Safari only plays sound from an element that already played during a tap. In dial mode the answer's voice arrives seconds after the tap (record, transcribe, answer, ElevenLabs), and each answer created a new `Audio()`, which Safari blocks. Now one player is unlocked with 0.1 s of silence on the first tap and reused for every answer; the browser-voice fallback is unlocked the same way. Chromium allows both, so the old code looked fine in tests.
+- Hands-free dial mode reopened the mic 0.6 s after the answer text, which cancelled the voice still downloading (2–5 s for long answers). The page now counts as speaking while the voice loads.
+
+### 2026-12-05 · Jiaqi + Claude · German voice reads numbers right
+- The Swiss German ElevenLabs voice read "37" as "73". German text for the voice now has numbers as words (`tts.german_number`, Swiss spelling): 37 → siebenunddreissig, 370.50 Franken → dreihundertsiebzig Franken fünfzig, 10 % → zehn Prozent; phone numbers in groups, 144/143/145 digit by digit. Other languages keep digits. Tests 312 pass.

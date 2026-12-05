@@ -16,7 +16,7 @@ _CITATION = re.compile(r"\s*[\(\[]?\bQ\d+(?:\s*[,;]\s*Q?\d+)*\b[\)\]]?")   # [Q1
 _MARKDOWN = re.compile(r"[*#_`>\[\]]+")
 _URL = re.compile(r"https?://\S+")
 _BULLET = re.compile(r"(?m)^\s*[-•]\s+")
-_CHF = re.compile(r"\bCHF\s*(\d[\d'’ ]*(?:[.,]\d{2})?)|(\d[\d'’ ]*(?:[.,]\d{2})?)\s*CHF\b")
+_CHF = re.compile(r"\bCHF\s*(\d(?:[\d'’]|\s(?=\d))*(?:[.,]\d{2})?)|(\d(?:[\d'’]|\s(?=\d))*(?:[.,]\d{2})?)\s*CHF\b")
 CURRENCY = {"de": "Franken", "fr": "francs", "it": "franchi", "en": "francs"}
 MAX_CHARS = 2500
 
@@ -32,6 +32,78 @@ def _amount(number: str, lang: str) -> str:
     return f"{n} {CURRENCY.get(lang, 'Franken')}"
 
 
+# German numbers as words (Jiaqi, 2026-12-05: the Swiss German voice read "37" as "73"). Digits are ambiguous for a
+# German voice because the units come first ("sieben-und-dreissig"); words are not. Swiss spelling (ss, no ß).
+_ONES = ["null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf",
+         "dreizehn", "vierzehn", "fünfzehn", "sechzehn", "siebzehn", "achtzehn", "neunzehn"]
+_TENS = ["", "", "zwanzig", "dreissig", "vierzig", "fünfzig", "sechzig", "siebzig", "achtzig", "neunzig"]
+
+
+def _de_below_1000(n: int) -> str:
+    h, r = divmod(n, 100)
+    out = (("ein" if h == 1 else _ONES[h]) + "hundert") if h else ""
+    if r:
+        if r < 20:
+            out += _ONES[r]
+        else:
+            t, u = divmod(r, 10)
+            out += (("ein" if u == 1 else _ONES[u]) + "und" if u else "") + _TENS[t]
+    return out
+
+
+def german_number(n: int) -> str:
+    """0 <= n < 1'000'000 as one German word: 37 -> siebenunddreissig, 2500 -> zweitausendfünfhundert."""
+    if n == 0:
+        return "null"
+    th, r = divmod(n, 1000)
+    out = ""
+    if th:
+        out = ("ein" if th == 1 else _de_below_1000(th)) + "tausend"
+    if r:
+        out += _de_below_1000(r) if (th or r != 1) else "eins"
+    return out
+
+
+_PHONE = re.compile(r"\+?\d{2,3}(?:[ .]\d{2,3}){2,}")
+_HOTLINE = re.compile(r"\b1(?:12|17|18|43|44|45|47)\b")          # emergency numbers: spoken digit by digit
+_NUMBER = re.compile(r"(?<![\d'’.,])(\d{1,3}(?:['’]\d{3})+|\d{1,6})(?:[.,](\d{1,2}))?(?![\d'’])")
+
+
+def _de_numbers(text: str) -> str:
+    keep: list[str] = []
+
+    def hold(m: re.Match) -> str:
+        raw = m.group(0)
+        if _PHONE.fullmatch(raw):   # +41 58 277 77 77 -> plus einundvierzig, achtundfünfzig, zweihundert…
+            groups = [("null " if g.startswith("0") and len(g) > 1 else "") + german_number(int(g))
+                      for g in re.findall(r"\d+", raw)]
+            keep.append(("plus " if raw.startswith("+") else "") + ", ".join(groups))
+        else:
+            keep.append(" ".join(_ONES[int(d)] for d in raw))
+        return chr(0xE000 + len(keep) - 1)   # a private-use character: no digit for the next step to read
+
+    text = _PHONE.sub(hold, text)
+    text = _HOTLINE.sub(hold, text)
+
+    def word(m: re.Match) -> str:
+        whole = int(re.sub(r"['’]", "", m.group(1)))
+        if whole >= 1_000_000:
+            return m.group(0)
+        out = german_number(whole)
+        if m.group(2):
+            cents = int(m.group(2).ljust(2, "0"))
+            tail = text[m.end():m.end() + 8]
+            if tail.lstrip().startswith("Franken"):   # "370.50 Franken" -> "dreihundertsiebzig Franken fünfzig"
+                return out + "\x01" + german_number(cents) if cents else out
+            out += " Komma " + " ".join(_ONES[int(d)] for d in m.group(2))
+        return out
+
+    text = _NUMBER.sub(word, text)
+    text = re.sub(r"\x01(\w+)\s+Franken", r" Franken \1", text)
+    text = text.replace("%", " Prozent")
+    return re.sub("[\ue000-\ue0ff]", lambda m: keep[ord(m.group(0)) - 0xE000], text)
+
+
 def plain(text: str, lang: str = "de") -> str:
     """Spoken text: no citations, Markdown, bullets or URLs; amounts as words a voice reads well."""
     cleaned = _CITATION.sub("", text or "")
@@ -39,6 +111,8 @@ def plain(text: str, lang: str = "de") -> str:
     cleaned = _BULLET.sub("", cleaned)
     cleaned = _MARKDOWN.sub("", cleaned)
     cleaned = _CHF.sub(lambda m: _amount(m.group(1) or m.group(2), lang), cleaned)
+    if (lang or "de")[:2] == "de":
+        cleaned = _de_numbers(cleaned)
     cleaned = re.sub(r"\s+([.,;:!?])", r"\1", cleaned)
     return " ".join(cleaned.split())[:MAX_CHARS]
 
