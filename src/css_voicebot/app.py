@@ -45,7 +45,7 @@ REJECTED = {
 PHOTO_NOTE = ("Fotos werden **lokal** gelesen (Texterkennung), Namen, Versichertennummer und Adresse werden "
               "entfernt, bevor die KI den Text sieht, und nichts wird gespeichert. Am liebsten mit einer "
               "Beispielrechnung oder erfundenen Daten ausprobieren.")
-PROTO = '<div class="proto">Prototyp · Hack Apertus Basel · keine offizielle CSS-App · keine echten Daten eingeben</div>'
+PROTO = '<div class="proto">Prototyp · CSS-Challenge · keine offizielle CSS-App · keine echten Daten eingeben</div>'
 
 WELCOME = (
     '<div class="msg bot"><div class="welcome">👋 <b>Grüezi!</b> Ich erkläre Ihnen die Schweizer Grundversicherung: '

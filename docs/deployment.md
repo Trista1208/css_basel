@@ -9,11 +9,11 @@ phone (scans QR) ──HTTPS──► public tunnel ──► laptop: Gradio app
                                                └─ calculator (code)
                                                       │ OpenAI-compatible API
                                                       ▼
-                                   Apertus v1.5 70B on the hackathon endpoint (CSCS / Keera)
+                                   Apertus v1.5 70B on the endpoint at CSCS (Keera gateway)
 ```
 
 Apertus does **not** run on the laptop (not even the 8B): in bf16 it needs about 16 GB of GPU memory, and the laptop has
-6 GB. Use the organisers' endpoint. Phones need **HTTPS** for the microphone, so a plain
+6 GB. Use the hosted endpoint. Phones need **HTTPS** for the microphone, so a plain
 `http://<laptop-ip>:7860` link will not work for voice; use one of the tunnels below.
 
 ## 1. Connect Apertus
@@ -24,7 +24,7 @@ CSCS serves Apertus through the **Keera gateway** (OpenAI-compatible):
 | --- | --- |
 | `LLM_BASE_URL` | `https://gateway.keera.ch/api/v1` |
 | `LLM_NAME` | `apertus-v1-5-70b` (supports tool calls) |
-| `LLM_API_KEY` | one key per team; request it from the organisers on-site / on Discord |
+| `LLM_API_KEY` | your key for the endpoint |
 
 Other models on the gateway: `apertus-v1-5-70b-thinking` (reasoning mode, slower, no tool calls),
 `apertus-v1-5-8b` and `apertus-v1-5-8b-thinking`. We use the plain 70B: first text after 0.1–0.6 s
@@ -62,7 +62,7 @@ keep the process running, or put a stable short link (one you can re-point) in t
 ### Option: stable URL on a Hugging Face Space (no laptop needed)
 
 **Live now:** https://aditya747-css-voicebot.hf.space (QR code: [demo_qr.png](demo_qr.png)), on
-`cpu-upgrade` paid hardware, billed to Aditya's HF account / hackathon credit (about $0.03/h).
+`cpu-upgrade` paid hardware, paid hardware (about $0.03/h).
 Since late 2026, free `cpu-basic` Gradio Spaces need HF PRO, so the script defaults to `--hardware cpu-upgrade`.
 Measured from outside: typed question 2.3 s, Wallis voice question 3.6 s.
 
@@ -94,7 +94,7 @@ HTTPS URL**, so a printed QR code keeps working.
 
 - Laptop on power, sleep and Windows updates off, app started and warmed up (ask one question first:
   the first request loads Whisper onto the GPU).
-- Hackathon Wi-Fi may block tunnels: test early, keep a phone hotspot as backup.
+- Event Wi-Fi may block tunnels: test early, keep a phone hotspot as backup.
 - Test with an iPhone (Safari) and an Android (Chrome): allow the microphone when asked.
 - Capacity: transcription runs one at a time (a 20 s question takes a few seconds on the 3060);
   up to `DEMO_CONCURRENCY` (default 4) Apertus calls run in parallel, the rest wait in a queue of 64.
@@ -123,10 +123,10 @@ transcription. Use the results in the technical report.
 
 - **Whisper** (default): open weights, runs on the laptop GPU, no audio leaves the machine. Fits the
   sovereignty criterion.
-- **ElevenLabs Scribe**: an official hackathon partner (every participant gets 1 month of the Creator
-  tier), but an external service with a closed model. It cannot be trained on our recordings; we can
+- **ElevenLabs Scribe**: fast and accurate (Creator
+  plan), but an external service with a closed model. It cannot be trained on our recordings; we can
   only measure it. The rules still apply: document that audio is sent to ElevenLabs, and remember that
-  at the live demo this means **visitors' voices**. Tell users on screen. Ask the organisers once if
+  at the live demo this means **visitors' voices**. Tell users on screen. Ask the data owner once if
   that is fine. Whisper stays the sovereign fallback (`ASR_BACKEND=whisper`).
 - ElevenLabs fits better for the optional **text-to-speech** read-out: only our own
   answer text is sent (not the question, not the visitor's voice). Claris uses the female voice id

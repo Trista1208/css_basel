@@ -1,4 +1,4 @@
-"""Hackathon provider material: synthetic sample bills and the 10-question test set.
+"""Challenge provider material: synthetic sample bills and the 10-question test set.
 
 - The synthetic bills (PDF) become sources in data/provider/ (kind "synthetic"), with
   the line items as a Markdown table, so the bot can explain them and cite them.
@@ -23,7 +23,7 @@ ROW_RX = re.compile(rf"^(.+?)\s+({AMOUNT})\s+({AMOUNT})\s+({AMOUNT})\s+({AMOUNT}
 
 def _bill_markdown(text: str, title: str) -> str:
     lines = [l.strip() for l in re.sub(r"<!-- page \d+ -->", "", text).splitlines() if l.strip()]
-    out, table, header_done = [f"# {title}", "", "> Synthetisches Beispiel der Hackathon-Challenge (CSS), kein echtes Dokument."], [], False
+    out, table, header_done = [f"# {title}", "", "> Synthetisches Beispiel der CSS-Challenge, kein echtes Dokument."], [], False
     prose: list[str] = []
     for l in lines:
         if l.startswith("Leistung ") and "Franchise" in l:
@@ -55,7 +55,7 @@ def import_provider(provider_dir: Path, out_dir: Path) -> int:
     provider_dir, out_dir = Path(provider_dir), Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "site.json").write_text(json.dumps({
-        "site": "provider", "source_name": "CSS Hackathon-Challenge (synthetische Beispiele)",
+        "site": "provider", "source_name": "CSS-Challenge (synthetische Beispiele)",
         "source_kind": "synthetic", "base_url": "", "languages": ["de"], "default_lang": "de",
     }, indent=2, ensure_ascii=False), encoding="utf-8")
     now = datetime.now(timezone.utc).isoformat()
@@ -71,7 +71,7 @@ def import_provider(provider_dir: Path, out_dir: Path) -> int:
                 "description": meta.get("title", ""), "breadcrumbs": ["CSS Challenge", "Beispielrechnungen"],
                 "last_modified": (meta.get("modified") or "")[:10] or None, "text": md,
                 "links": [], "documents": [], "fetched_at": now, "depth": 0, "site": "provider",
-                "source_name": "CSS Hackathon-Challenge", "source_kind": "synthetic",
+                "source_name": "CSS-Challenge", "source_kind": "synthetic",
             }
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
             n += 1

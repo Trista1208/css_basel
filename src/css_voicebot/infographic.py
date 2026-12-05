@@ -519,7 +519,7 @@ def to_svg(v: Visual, seed: int = 7, lang: str = "de", pal: str | None = None, l
     out.append(sig)
     H = y + 34
     out.append(f'<text x="{PAD + 4}" y="{H - 16}" font-family="{SANS}" font-size="16" fill="#6b7280">'
-               f'Apertus v1.5 · Hack Apertus Basel · {CREDIT.get(lang, CREDIT["de"])}</text>')
+               f'Apertus v1.5 · CSS-Challenge · {CREDIT.get(lang, CREDIT["de"])}</text>')
     head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" class="infographic" role="img" '
             f'aria-label="{escape(v.title)}"><defs>{HAND}</defs>'
             f'<rect width="{W}" height="{H}" rx="28" fill="{PAPER_BG}"/>'

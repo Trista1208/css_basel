@@ -22,7 +22,7 @@ venv/
 # Scraper output (5+ GB with HTTP cache). Rebuild with the commands in README.
 scraper/data/
 
-# Original download from the organisers (same content as the template files at the root)
+# Original challenge download (same content as the template files at the root)
 data from the providers/
 
 # Node

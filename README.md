@@ -99,7 +99,6 @@ Speech-to-text, read-aloud and OCR models, with their licences: [technical_repor
 | `data/`, `eval/`, `tests/` | Test cases and recordings, live evaluation, unit tests |
 | `docs/` | Architecture, deployment (Infomaniak, Azure), pitch deck, project log |
 | `Dockerfile`, `docker-compose.yml` | The container that runs on Infomaniak Jelastic Cloud |
-| `archive/` | Earlier coordination notes and the AI-assistant context files, kept for the record |
 
 ## ⚙️ Environment
 

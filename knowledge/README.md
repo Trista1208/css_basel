@@ -57,4 +57,4 @@ Rebuild (about 1 hour of crawling, then seconds): see `scraper/README.md`, then
 | kvg | Gemeinsame Einrichtung KVG | authority | 178 | 773 |
 | ombudsman | Ombudsman Krankenversicherung | ombudsman | 15 | 397 |
 | priminfo | Priminfo (BAG-Prämienrechner) | authority | 69 | 594 |
-| provider | CSS Hackathon-Challenge (synthetische Beispiele) | synthetic | 2 | 7 |
+| provider | CSS-Challenge (synthetische Beispiele) | synthetic | 2 | 7 |

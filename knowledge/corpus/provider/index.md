@@ -2,7 +2,7 @@
 source_id: "a5ed73d0ae7a"
 title: "Synthetische Leistungsabrechnung (Lea Beispiel)"
 url: "challenge://synthetic_leistungsabrechnung_v2.pdf"
-publisher: "CSS Hackathon-Challenge (synthetische Beispiele)"
+publisher: "CSS-Challenge (synthetische Beispiele)"
 authority: "synthetic"
 lang: "de"
 last_modified: "2026-12-02"
@@ -11,7 +11,7 @@ fetched_at: "2026-12-04T12:01:14.727602+00:00"
 
 # Synthetische Leistungsabrechnung (Lea Beispiel)
 
-> Synthetisches Beispiel der Hackathon-Challenge (CSS), kein echtes Dokument.
+> Synthetisches Beispiel der CSS-Challenge, kein echtes Dokument.
 
 ## Angaben
 

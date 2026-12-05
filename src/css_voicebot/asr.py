@@ -1,7 +1,7 @@
 """Speech-to-text. Default: local, open-weights Whisper (faster-whisper).
 Optional: ASR_BACKEND=elevenlabs (Scribe API). That sends audio to an external, non-Swiss service;
 the challenge allows this only for public/synthetic test data, so use it for the 10 test files or
-with the organisers' explicit OK, and document it in the technical report.
+with the data owner's explicit OK, and document it in the technical report.
 
 Install with:  uv sync --extra voice
 Whisper writes Swiss German as Standard German text, which is what the retriever expects.

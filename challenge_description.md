@@ -42,7 +42,7 @@ For example: Given one synthetic sample bill, the voicebot explains in Swiss Ger
 
 The prototype should cover at least one Swiss German or multilingual feature and support a clarifying question or a referral when it cannot answer reliably.
 
-The prototype and submitted materials must be published freely as Open Commons in accordance with the hackathon terms.
+The prototype and submitted materials must be published freely as open source.
 
 All models, datasets, libraries and content must be used in compliance with their applicable licences. Confidential CSS data and real customer data must not be used.
 
@@ -63,7 +63,7 @@ The challenge provides or prepares:
 - A synthetic sample bill (Leistungsabrechnung) for the minimum scope.
 - A test set of 10 questions with expected voicebot behaviour (answer, clarify, refuse, refer), including ambiguous and unanswerable questions.
 - Synthetic voice examples, including Swiss German and French variants.
-- Formats: Markdown. Access and terms of use are communicated before the hackathon. No personal customer or health data.
+- Formats: Markdown. Access and terms of use are communicated with the challenge. No personal customer or health data.
 
 ## Available APIs & Services
 
@@ -91,7 +91,7 @@ Teams may choose their own frameworks for the voice interface and frontend, e.g.
 ## Recommended Platforms
 
 The solution must be deployable in a sovereign setting (air-gapped, on-premises or Swiss cloud).
-The reference environment for the hackathon is the Phönix environment with Apertus inference from CSCS.
+The reference environment for the challenge is the Phönix environment with Apertus inference from CSCS.
 Local components are preferred. External services may only be used with synthetic or public test data, and teams must document whether information is sent to external services.
 
 ## Specific AI Models
@@ -104,8 +104,6 @@ Teams must document every model and source they use, including versions, licence
 Open models and datasets that can be run locally or in a sovereign environment are preferred (Phoeniqs & Apertus).
 Apertus v1.5 (8B or 70B) from Hugging Face (huggingface.co/swiss-ai), accessed via the CSCS / Keera Gateway.
 
-Check the specific model requirements here:
-https://hackapertus.notion.site/zurich-challenges-model-requirements
 
 # 4. Outputs & Evaluation
 
@@ -117,7 +115,7 @@ https://hackapertus.notion.site/zurich-challenges-model-requirements
    - A helpful answer to a recommendation request, e.g. "Which deductible should I choose?": the relevant factors and a next step, without a personal recommendation (see also Ethical Guidelines).
    - A clarifying question for an ambiguous request.
    - A clear handover for a question outside the available information.
-- Source code with installation and run instructions in a public Git repository based on template: https://github.com/HackApertus/basel-css
+- Source code with installation and run instructions in a public Git repository
 - Technical report (max. 6 pages, pdf): incl. documentation of models (including version and role, see rule 6), datasets, licences and architecture (arc42 recommended).
 - A description of safety measures, known limitations and uncertainty handling.
 - A usable demo video (max. 2 min)

@@ -22,7 +22,7 @@ tenant**.
 
 ## 2. Components
 
-| Component | What it is | Hackathon demo | Azure tenant |
+| Component | What it is | Prototype demo | Azure tenant |
 | --- | --- | --- | --- |
 | Web app | FastAPI + static widget (`web.py`, `web/`) | container / laptop | Azure Container Apps or AKS, image in a private Azure Container Registry |
 | Language model | Apertus v1.5 (open weights, Swiss AI Initiative) | Keera gateway (CSCS, Switzerland) | self-hosted with vLLM on Azure GPU VMs; `LLM_BASE_URL` points to it |
@@ -112,7 +112,7 @@ The current figures per group are in `docs/progress.md`.
 
 ## 7. What remains before production
 
-This is a hackathon prototype. Before real customers use it, the open points are:
+This is a prototype. Before real customers use it, the open points are:
 
 - **Authentication:** put it behind myCSS / Entra ID if the assistant should ever see account data (today it
   deliberately refuses it).

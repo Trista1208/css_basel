@@ -1,6 +1,6 @@
 # bag-scraper
 
-A polite scraper for Swiss health-insurance information. It turns public pages from federal authorities, CSS and the ombudsman, plus the federal law texts, into one clean, cited knowledge base. The output is built for retrieval-augmented generation (RAG) with a small model such as **Apertus 8B**, for the Hack Apertus Basel CSS voicebot challenge.
+A polite scraper for Swiss health-insurance information. It turns public pages from federal authorities, CSS and the ombudsman, plus the federal law texts, into one clean, cited knowledge base. The output is built for retrieval-augmented generation (RAG) with a small model such as **Apertus 8B**, for the CSS voicebot challenge.
 
 ## Sources
 

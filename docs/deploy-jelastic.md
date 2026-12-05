@@ -1,6 +1,6 @@
 # Deploy on Infomaniak Jelastic Cloud (Swiss hosting)
 
-Why: the organisers want the knowledge base (RAG data) protected. On Jelastic the app and the BM25 index
+Why: the knowledge base (RAG data) has to stay protected. On Jelastic the app and the BM25 index
 run in Infomaniak's Swiss data centres. Per answer, only the 5 matching snippets go to Apertus on the Keera
 gateway (CSCS, Switzerland). Spoken audio goes to ElevenLabs (US) for speech-to-text; this was accepted by
 the team (2026-12-05). State all three in `technical_report.md`.
@@ -18,7 +18,7 @@ synthetic sample bills. No keys inside the image; `.env`, raw scraper data and a
 
 1. Create a Jelastic Cloud account at <https://www.infomaniak.com/en/jelastic-cloud> and open the dashboard.
 2. **New Environment** → **Docker Engine** (Docker CE).
-   - Choose **Deploy containers from compose repo**; repository `https://github.com/Aditya74747/apertus-basel`,
+   - Choose **Deploy containers from compose repo**; repository `https://github.com/Trista1208/css_basel`,
      branch `main` (or the branch to demo). It runs `docker compose up -d --build` with `docker-compose.yml`.
    - Size: **16 cloudlets** (= 2 GiB RAM) are plenty; measured use is about 600 MB with OCR.
    - **Horizontal scaling: 1 node.** Conversations are kept in the app's memory, so a second node would

@@ -1,8 +1,7 @@
 # CS twins: Claris & Claus, a voice assistant for Swiss basic health insurance
 
-**Hack Apertus Basel 2026 · Challenge partner CSS · Voicebot for Swiss Health Insurance Customers**  
-**Team Sustainable:** Aditya Prabhakar Ghatage, Mert Kirtas, Jiaqi Yu  
-Code: <https://github.com/Aditya74747/apertus-basel> (Apache-2.0)
+**CSS challenge · Voicebot for Swiss Health Insurance Customers**  
+Code: <https://github.com/Trista1208/css_basel> (Apache-2.0)
 
 ## 1. Summary
 
@@ -37,7 +36,7 @@ answer such questions by **voice or chat** in Swiss German dialects, German, Fre
 company in Swiss data centres. It runs as one Docker container that holds the app, the knowledge base and the BM25
 index. There is no database, no vector store, no CDN and no analytics. Only the snippets that match a question
 leave the container, and they go to Apertus at CSCS, also in Switzerland. We chose Infomaniak over a US platform
-because the organisers asked us to protect the knowledge base. Every external endpoint is an environment variable,
+because the knowledge base has to stay protected. Every external endpoint is an environment variable,
 so the same image also runs **on-premise, air-gapped or in CSS's own cloud**, for example its Azure tenant with
 private endpoints and no outbound traffic (`docs/azure-deployment-security.md`, `docs/deploy-jelastic.md`).
 
@@ -60,8 +59,8 @@ httpx, Gradio) are MIT, BSD or Apache-2.0.
 | Data | Content | Use | Licence / status |
 | --- | --- | --- | --- |
 | Knowledge base `knowledge/` | 11,404 chunks from 2,477 public pages and PDFs (de 3,781, fr 3,856, it 3,767): CSS 5,188, Fedlex 2,131, BAG 2,106, kvg.org 773, priminfo 594, ombudsman 397, ch.ch 151, AHV/IV 30, curated 27 | Retrieval; every chunk keeps URL and date | Federal law is not protected by copyright (Art. 5 URG); other public pages are cited, not redistributed commercially; reuse to be confirmed with CSS |
-| Curated answers `scraper/curated/` | 27 hand-written answers for the challenge topics, each citing the official sources it summarises | Retrieval tier `core` | Team, Apache-2.0 |
-| Test data `data/` | 10 organiser recordings (Basel, Bern, Valais, Central Switzerland, Romandie; speaker consent on file), synthetic bills | Evaluation | Organisers' terms |
+| Curated answers `scraper/curated/` | 27 hand-written answers for the challenge topics, each citing the official sources it summarises | Retrieval tier `core` | Apache-2.0 |
+| Test data `data/` | 10 challenge recordings (Basel, Bern, Valais, Central Switzerland, Romandie; speaker consent on file), synthetic bills | Evaluation | Challenge terms |
 | Synthetic recordings | 33 ElevenLabs recordings in dialect, French and Standard German (team-made) | Voice evaluation | Synthetic, no real person |
 
 **Personal data:** none is collected or stored. Insurance and AHV numbers, names, e-mail addresses and IBANs are
@@ -100,7 +99,7 @@ scraper, the evaluation scripts and this report. The rules for them are written 
 - Tests and the evaluation must pass, and a person reads the real answers after every prompt change.
 - No secrets and no personal data are given to an assistant.
 
-Demo video voices are synthetic, apart from one consented organiser recording.
+Demo video voices are synthetic, apart from one consented challenge recording.
 
 ## 7. Safety and evaluation
 

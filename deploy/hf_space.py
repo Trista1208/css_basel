@@ -60,10 +60,10 @@ license: apache-2.0
 short_description: Voicebot on Swiss health insurance (Apertus v1.5 70B)
 ---
 
-Hack Apertus Basel prototype (CSS challenge). Speak or type a question about Franchise and
+Prototype for the CSS challenge. Speak or type a question about Franchise and
 Selbstbehalt and get an answer with sources. Answers come from Apertus v1.5 70B (CSCS, Keera gateway);
 speech recognition uses ElevenLabs Scribe. General information only, no personal advice.
-Please do not say personal or health data. Source code: https://github.com/Aditya74747/apertus-basel
+Please do not say personal or health data. Source code: https://github.com/Trista1208/css_basel
 """
 
 
@@ -103,7 +103,6 @@ def upload(space: str, private: bool, hardware: str) -> None:
     api = HfApi(token=env.get("HF_TOKEN"))
     print(f"Logged in to Hugging Face as: {api.whoami()['name']}")
     # Free cpu-basic Gradio Spaces need HF PRO (since late 2026); paid hardware is billed to the account
-    # (the hackathon's $10 HF credit covers cpu-upgrade for a long time).
     api.create_repo(space, repo_type="space", space_sdk="gradio", private=private, exist_ok=True,
                     space_hardware=hardware)
     for k, v in VARIABLES.items():

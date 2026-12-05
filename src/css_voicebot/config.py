@@ -18,7 +18,7 @@ def _main_model() -> str:
 
 @dataclass(frozen=True)
 class Settings:
-    # Names required by the Hack Apertus rules.
+    # Fixed names for the model endpoint.
     llm_name: str = field(default_factory=_main_model)
     llm_base_url: str = os.getenv("LLM_BASE_URL", "https://gateway.keera.ch/api/v1")
     llm_api_key: str = os.getenv("LLM_API_KEY", "")
@@ -34,7 +34,7 @@ class Settings:
     asr_model: str = os.getenv("ASR_MODEL", "large-v3-turbo")
     asr_device: str = os.getenv("ASR_DEVICE", "auto")
     # "whisper" = local, open weights (default, sovereign). "elevenlabs" = external API: audio leaves the
-    # machine, so only for synthetic/consented test audio unless the organisers allow it (see docs).
+    # machine, so only for synthetic/consented test audio unless the data owner allows it (see docs).
     asr_backend: str = os.getenv("ASR_BACKEND", "whisper")
     elevenlabs_api_key: str = os.getenv("ELEVENLABS_API_KEY", "")
     elevenlabs_stt_model: str = os.getenv("ELEVENLABS_STT_MODEL", "scribe_v1")

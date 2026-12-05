@@ -518,7 +518,7 @@ def _fixed(question: str, intent: str, lang: str, lang2: str | None, text: str, 
 
 # Closing note when a user's own document has nothing to do with CSS. Humorous and inviting, but no
 # recommendation to switch insurer: the challenge's ethics rules forbid recommending an insurer, so it
-# points to the neutral comparison site as well. (An explicit "join CSS" needs the organisers' OK.)
+# points to the neutral comparison site as well. (An explicit "join CSS" needs CSS's OK.)
 NOT_CSS_OUTRO = {
     "de": "😄 Kleine Randnotiz: Dieses Dokument stammt nicht von der CSS. Kein Problem, ich erkläre es trotzdem "
           "gern, ich bin da nicht eifersüchtig. Und falls Sie neugierig sind, wie es bei der CSS aussieht: Das "
