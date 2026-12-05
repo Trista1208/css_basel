@@ -603,3 +603,6 @@ when CUDA DLLs are missing.
 ### 2026-12-05 · Jiaqi + Claude · Why team main "isn't working properly"
 - Team main (1263e07) is missing 16 commits from today that only exist on yu / css_basel: the full-screen fix (on main, full screen still jumps into the voice picker and the exit button can't be reached), penguin bank, dial-mode follow-ups, injury answers, transcript tidy-up, summary Save as PDF, blue disclaimer bar.
 - Two tests failed on main because PRs #5 and #7 changed behaviour on purpose (answer checker outage no longer hides an answer; "Francis" stays a franchise question) but the tests were not updated. Updated both tests and added one for the outage case. Merged PR #9 (ElevenLabs sentence highlight) into yu. Tests 311 pass, intents 10/10.
+
+### 2026-12-05 · Jiaqi + Claude · Dial mode: voice did not play (Safari)
+- Safari only plays sound from an element that already played during a tap. In dial mode the answer's voice arrives seconds after the tap (record, transcribe, answer, ElevenLabs), and each answer created a new `Audio()`, which Safari blocks. Now one player is unlocked with 0.1 s of silence on the first tap and reused for every answer; the browser-voice fallback is unlocked the same way. Chromium allows both, so the old code looked fine in tests.

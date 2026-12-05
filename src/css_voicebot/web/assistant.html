@@ -690,6 +690,35 @@ function setSound(on) {
   if (!autoRead) { stopSpeak(); if (typeof mood === "function") mood("idle"); }
 }
 let ttsAudio = null, speakGen = 0, readAlong = null;
+// Safari (Mac and iPhone) only lets a page play sound from an element that already played during a tap. In dial
+// mode the answer arrives seconds after the tap (record, transcribe, answer, voice), so a fresh new Audio() was
+// blocked and nothing played. One player is unlocked on the first tap and reused for every answer (Jiaqi,
+// 2026-12-05: "the audio is not playing" in dial mode).
+const player = new Audio();
+player.preload = "auto";
+// 0.1 s of silence as a WAV, built here (Safari plays WAV everywhere).
+const SILENCE = (() => {
+  const n = 800, buf = new ArrayBuffer(44 + n), v = new DataView(buf), w = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, "RIFF"); v.setUint32(4, 36 + n, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, "data"); v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+  return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+})();
+let audioUnlocked = false;
+function unlockAudio() {
+  if (audioUnlocked || (ttsAudio && !ttsAudio.paused)) return;   // never interrupt a voice that is playing
+  audioUnlocked = true;
+  try {
+    player.src = SILENCE;
+    const p = player.play();
+    // AbortError = an answer took over the player right away: it was still started from the tap, so it counts.
+    if (p) p.then(() => { if (player.src === SILENCE) player.pause(); })
+             .catch(e => { if (e && e.name === "NotAllowedError") audioUnlocked = false; });
+  } catch (e) { audioUnlocked = false; }
+  // The browser voice (fallback) has the same rule in Safari: an empty utterance from the tap unlocks it.
+  try { if (window.speechSynthesis && !speechSynthesis.speaking) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } } catch (e) {}
+}
+["pointerdown", "touchend", "keydown"].forEach(t => document.addEventListener(t, unlockAudio, { capture: true, passive: true }));
 let speakBtn = null;   // play/pause button of the answer being spoken (null for greetings)
 const PAUSE = { de: "Pause", fr: "Pause", it: "Pausa", en: "Pause" };
 // The button under an answer shows play or pause; it also tells screen readers which one it is.
@@ -860,8 +889,10 @@ async function speak(text, answerLang, cacheKey, btn) {
       if (cacheKey) ttsCache.set(cacheKey, clip);
     }
     if (readAlong) readAlong.times = clip.ends || [];
-    const audio = new Audio(clip.url);
     if (gen !== speakGen) return;
+    const audio = player;   // the unlocked element (see unlockAudio), not a new one: Safari blocks a new one here
+    audio.onplay = audio.onpause = audio.onended = audio.ontimeupdate = null;
+    audio.src = clip.url;
     ttsAudio = audio;
     const owner = speakBtn;
     audio.ontimeupdate = () => { if (gen === speakGen) markByClock(audio.currentTime); };
